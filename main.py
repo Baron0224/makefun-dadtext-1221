@@ -210,8 +210,14 @@ def write_atomically(target: Path, line: str) -> None:
         except OSError:
             pass
         raise
-    os.chmod(directory, 0o755)
-    os.chmod(target, 0o644)
+    # Best-effort mode fix: the scorer's /output may be owned by another
+    # user, where chmod raises PermissionError. The entry is the file's
+    # bytes, not its mode bits, so a failed chmod must never fail the run.
+    for path, mode in ((directory, 0o755), (target, 0o644)):
+               try:
+                              os.chmod(path, mode)
+               except OSError:
+                              pass
 
 
 def main() -> int:
