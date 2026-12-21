@@ -214,10 +214,10 @@ def write_atomically(target: Path, line: str) -> None:
     # user, where chmod raises PermissionError. The entry is the file's
     # bytes, not its mode bits, so a failed chmod must never fail the run.
     for path, mode in ((directory, 0o755), (target, 0o644)):
-               try:
-                              os.chmod(path, mode)
-               except OSError:
-                              pass
+        try:
+            os.chmod(path, mode)
+        except OSError:
+            pass
 
 
 def main() -> int:
